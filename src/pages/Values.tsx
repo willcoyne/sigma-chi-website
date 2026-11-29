@@ -32,10 +32,7 @@ const symbols = [
 ];
 
 export default function Values() {
-  useDocumentMeta(
-    "Values & Creed",
-    "Friendship, Justice and Learning — the Three Great Aims behind the motto In Hoc Signo Vinces, plus the shield, the white cross and the Sweetheart song.",
-  );
+  useDocumentMeta("/values");
 
   return (
     <>

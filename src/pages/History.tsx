@@ -13,10 +13,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import "./History.css";
 
 export default function History() {
-  useDocumentMeta(
-    "Our History",
-    "Sigma Chi began with seven students at Miami University in 1855. Follow that story through to the founding class now building a colony at WashU.",
-  );
+  useDocumentMeta("/history");
 
   return (
     <>

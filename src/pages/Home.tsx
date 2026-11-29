@@ -11,14 +11,11 @@ import ScrollRail from "../components/motion/ScrollRail";
 import VelocityMarquee from "../components/motion/VelocityMarquee";
 import Magnetic from "../components/motion/Magnetic";
 import { threeGreatAims, colony, university, nationalFacts } from "../data/content";
-import { useDocumentMeta, HOME_DOCUMENT_TITLE } from "../hooks/useDocumentMeta";
+import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import "./Home.css";
 
 export default function Home() {
-  useDocumentMeta(
-    HOME_DOCUMENT_TITLE,
-    "Sigma Chi at Washington University in St. Louis — the Beta Colony. Friendship, Justice, Learning. In Hoc Signo Vinces. Now recruiting founding fathers.",
-  );
+  useDocumentMeta("/");
 
   return (
     <>

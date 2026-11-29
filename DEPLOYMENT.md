@@ -172,14 +172,14 @@ a matching `basename` prop to `BrowserRouter` in `src/App.jsx`.
 
 ### SPA routing on GitHub Pages
 
-GitHub Pages has no built-in rewrite rule like Vercel/Netlify, so
-client-side routes (`/history`, `/values`, etc.) would 404 on a hard
-refresh by default. If you go with this option and run into that, the
-common fix is the "404.html trick" — add a `public/404.html` that
-redirects back into `index.html` with the intended path encoded in a query
-string, decoded by a small script in `index.html`. That extra file isn't
-included here since it's a source/public-folder change outside this task's
-scope.
+GitHub Pages has no rewrite rule like Vercel/Netlify, so `npm run build`
+writes a real `index.html` for every route instead
+(`scripts/prerender-routes.mjs`). Each one holds that page's rendered markup,
+from `src/entry-server.tsx` built into `dist-ssr/`, and its own title,
+description, canonical URL and social tags from `src/data/seo.ts`. Deep links
+therefore answer 200, and crawlers that never run JavaScript still see the
+page. Unknown paths fall through to `404.html`, which keeps its 404 status and
+is marked `noindex`.
 
 ---
 
@@ -188,7 +188,36 @@ scope.
 | | Vercel | Netlify | GitHub Pages |
 |---|---|---|---|
 | Config file | `vercel.json` | `netlify.toml` | `.github/workflows/deploy-gh-pages.yml` |
-| SPA fallback | `rewrites` | `[[redirects]]` | Requires manual 404.html trick |
+| SPA fallback | `rewrites` | `[[redirects]]` | Prerendered `index.html` per route |
 | Account needed | Vercel | Netlify | None (uses GitHub itself) |
 | Subpath issues | None | None | Needs `base`/`basename` for project pages |
 | Auto-deploy on push | Yes | Yes | Yes (via the included workflow) |
+
+---
+
+## Getting found on Google
+
+The site ships what search engines need: a sitemap (`public/sitemap.xml`,
+listed in `robots.txt`), a prerendered page per route with its own title and
+description, trailing-slash canonical URLs, structured data naming the site
+"Sigma Chi at WashU" and linking the Instagram account, a share image
+(`public/og-image.jpg`) and icons. Some steps can only be done from your own
+accounts.
+
+1. **Google Search Console** (https://search.google.com/search-console). Add a
+   *Domain* property for `washusigmachi.org` and verify it with the DNS TXT
+   record Google gives you, added at your domain registrar. Then open
+   *Sitemaps*, submit `https://washusigmachi.org/sitemap.xml`, and use
+   *URL Inspection* on the home page and *Request indexing*. A brand-new
+   domain usually shows up for its own name within days to a few weeks.
+2. **Bing Webmaster Tools** (https://www.bing.com/webmasters). Sign in and
+   choose *Import from Google Search Console*. This also covers DuckDuckGo
+   and Yahoo, which use Bing's index.
+3. **Links from places Google already trusts.** These matter more than
+   anything on the page. Put `washusigmachi.org` in the
+   [@sigmachiwashu](https://www.instagram.com/sigmachiwashu/) Instagram bio,
+   and ask WashU's Interfraternity Council / Fraternity & Sorority Life office
+   and Sigma Chi headquarters to link it from their chapter listings.
+4. **After changing a page,** update its `<lastmod>` in `public/sitemap.xml`.
+   A new route also needs an entry in `src/data/seo.ts` and the sitemap; the
+   build fails if the router, the sitemap and `seo.ts` disagree.

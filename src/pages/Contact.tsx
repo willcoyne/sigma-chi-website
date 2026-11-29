@@ -12,10 +12,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import "./Contact.css";
 
 export default function Contact() {
-  useDocumentMeta(
-    "Join Us",
-    "Interested in Sigma Chi's founding class at Washington University in St. Louis? Send the colony a message, or follow the build on Instagram.",
-  );
+  useDocumentMeta("/contact");
 
   return (
     <>

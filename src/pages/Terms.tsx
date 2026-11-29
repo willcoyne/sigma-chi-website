@@ -1,3 +1,4 @@
+import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { Link } from "react-router-dom";
 import HeroBanner from "../components/HeroBanner";
 import Reveal from "../components/Reveal";
@@ -8,6 +9,8 @@ import "./Legal.css";
 import "./Terms.css";
 
 export default function Terms() {
+  useDocumentMeta("/terms");
+
   const contact = legalContactRoute();
 
   const contactLink =

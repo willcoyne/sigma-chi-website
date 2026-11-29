@@ -13,10 +13,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import "./Philanthropy.css";
 
 export default function Philanthropy() {
-  useDocumentMeta(
-    "Philanthropy",
-    "The Huntsman Cancer Foundation has been Sigma Chi's sole national philanthropic partner since December 2012. The WashU colony is joining that work.",
-  );
+  useDocumentMeta("/philanthropy");
 
   return (
     <>

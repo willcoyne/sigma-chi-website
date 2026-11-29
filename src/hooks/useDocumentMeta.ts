@@ -1,23 +1,15 @@
 import { useEffect } from "react";
+import { ROUTE_META, documentTitle, canonicalUrl } from "../data/seo";
+import type { RouteMeta, RoutePath } from "../data/seo";
 
 // Per-route <title>/<meta> management without a dependency (no react-helmet).
-// index.html ships one static title and description for the whole SPA, which
-// leaves every route sharing the same page identity — bad for screen reader
-// users announcing the document title (WCAG SC 2.4.2), for browser history and
-// bookmarks, and for search engines that would otherwise index six identical
-// pages. This hook rewrites the handful of head tags that actually differ per
-// route, reusing the existing element whenever one is already present so
-// navigation never appends duplicates.
-//
-// Note: the tags are NOT removed on cleanup. Removing them would blank the
-// title for a frame between routes; the next route simply overwrites them.
-
-export const SITE_NAME = "Sigma Chi at Washington University in St. Louis";
-
-// The home page keeps index.html's title verbatim rather than taking the
-// "<page> | <site>" treatment, so the two never disagree.
-export const HOME_DOCUMENT_TITLE =
-  "Sigma Chi | Washington University in St. Louis — Beta Colony";
+// The build already writes each route's head into its static HTML (see
+// scripts/prerender-routes.mjs); this hook keeps the head right as the visitor
+// navigates client-side — for screen readers announcing the document title
+// (WCAG SC 2.4.2), for browser history and bookmarks, and for crawlers that
+// render JavaScript. Existing elements are reused so navigation never appends
+// duplicates, and nothing is removed on cleanup: the next route overwrites
+// the tags instead of blanking the title for a frame.
 
 function upsertMeta(attribute: "name" | "property", key: string, content: string): void {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
@@ -44,30 +36,29 @@ function upsertCanonical(href: string): void {
 }
 
 /**
- * Sets the document title, description, canonical URL and Open Graph tags for
- * the current route. Call it once at the top of a page component's body.
- *
- * @param title Page-level title, e.g. "Our History". The site name is appended
- *   automatically; pass `HOME_DOCUMENT_TITLE` to use a title verbatim.
- * @param description Roughly 120-160 characters describing this page.
+ * Sets the document title, description, canonical URL and social tags for a
+ * page. Pass the route's path, whose metadata lives in src/data/seo.ts, or a
+ * RouteMeta for a page with no fixed path (the 404 page). A 404 gets no
+ * canonical and is marked noindex.
  */
-export function useDocumentMeta(title: string, description?: string): void {
+export function useDocumentMeta(route: RoutePath | RouteMeta): void {
+  const meta = typeof route === "string" ? ROUTE_META[route] : route;
+  const path = typeof route === "string" ? route : null;
+
   useEffect(() => {
-    const fullTitle = title === HOME_DOCUMENT_TITLE ? title : `${title} | ${SITE_NAME}`;
-    document.title = fullTitle;
-    upsertMeta("property", "og:title", fullTitle);
+    const title = documentTitle(meta);
+    document.title = title;
+    upsertMeta("property", "og:title", title);
+    upsertMeta("name", "twitter:title", title);
+    upsertMeta("name", "description", meta.description);
+    upsertMeta("property", "og:description", meta.description);
+    upsertMeta("name", "twitter:description", meta.description);
+    upsertMeta("name", "robots", path ? "index, follow, max-image-preview:large" : "noindex");
 
-    if (description) {
-      upsertMeta("name", "description", description);
-      upsertMeta("property", "og:description", description);
+    if (path) {
+      const url = canonicalUrl(path);
+      upsertCanonical(url);
+      upsertMeta("property", "og:url", url);
     }
-
-    // Canonical/og:url are absolute and query- and hash-free. Trailing slashes
-    // are stripped (except at the root) so "/history" and "/history/" resolve
-    // to the single URL listed in public/sitemap.xml.
-    const path = window.location.pathname.replace(/\/+$/, "") || "/";
-    const url = `${window.location.origin}${path}`;
-    upsertCanonical(url);
-    upsertMeta("property", "og:url", url);
-  }, [title, description]);
+  }, [meta, path]);
 }

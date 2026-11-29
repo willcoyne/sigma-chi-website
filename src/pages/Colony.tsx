@@ -17,10 +17,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import "./Colony.css";
 
 export default function Colony() {
-  useDocumentMeta(
-    "The Colony Today",
-    "What being a colony means, and where ours stands: a founding class recruiting at WashU, in Good Standing with the Interfraternity Council.",
-  );
+  useDocumentMeta("/colony");
 
   return (
     <>

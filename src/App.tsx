@@ -98,20 +98,33 @@ function AnimatedRoutes() {
   );
 }
 
+/**
+ * Everything inside the router. Shared by the browser app below and by
+ * src/entry-server.tsx, which renders it to static HTML for each route at
+ * build time so crawlers and link previews get real content.
+ */
+export function SiteLayout() {
+  return (
+    <>
+      <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
+        Skip to main content
+      </a>
+      <ScrollToTop />
+      <RouteAnnouncer />
+      <NavBar />
+      <main id={MAIN_CONTENT_ID} tabIndex={-1}>
+        <AnimatedRoutes />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
-          Skip to main content
-        </a>
-        <ScrollToTop />
-        <RouteAnnouncer />
-        <NavBar />
-        <main id={MAIN_CONTENT_ID} tabIndex={-1}>
-          <AnimatedRoutes />
-        </main>
-        <Footer />
+        <SiteLayout />
       </BrowserRouter>
     </MotionConfig>
   );

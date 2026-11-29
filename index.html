@@ -88,33 +88,106 @@
     -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sigma Chi at Washington University in St. Louis — the Beta Colony. Friendship, Justice, Learning. In Hoc Signo Vinces." />
-    <meta name="theme-color" content="#0B2545" />
-    <title>Sigma Chi | Washington University in St. Louis — Beta Colony</title>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:url" content="https://washusigmachi.org/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sigma Chi at Washington University in St. Louis" />
-    <meta property="og:title" content="Sigma Chi | Washington University in St. Louis — Beta Colony" />
-    <meta property="og:description" content="Sigma Chi at Washington University in St. Louis — the Beta Colony. Friendship, Justice, Learning. In Hoc Signo Vinces." />
-    <!-- NOTE: og:image intentionally omitted — no licensed logo/photo asset is available yet. Add one before deploying. -->
-
-    <!-- Twitter -->
     <!--
-      "summary" rather than "summary_large_image" on purpose: the large-image card
-      requires twitter:image, and we have no licensed image asset yet (see the note
-      below). A summary_large_image card with no image degrades to a bare link with
-      no preview at all, whereas "summary" renders correctly without one. Change this
-      back to "summary_large_image" at the same time as adding og:image /
-      twitter:image, not before.
+      Search and sharing. These are the home page's values; the build rewrites
+      title, description, robots, canonical, og:* and twitter:* per route from
+      src/data/seo.ts (scripts/prerender-routes.mjs), and useDocumentMeta keeps
+      them current during client-side navigation.
     -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Sigma Chi | Washington University in St. Louis — Beta Colony" />
-    <meta name="twitter:description" content="Sigma Chi at Washington University in St. Louis — the Beta Colony. Friendship, Justice, Learning. In Hoc Signo Vinces." />
-    <!-- NOTE: twitter:image intentionally omitted — no licensed logo/photo asset is available yet. Add one before deploying. -->
+    <title>Sigma Chi at WashU | Washington University in St. Louis</title>
+    <meta name="description" content="Sigma Chi at WashU: the Sigma Chi colony at Washington University in St. Louis, now recruiting its founding class. Friendship, Justice and Learning since 1855." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://washusigmachi.org/" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      Pages are prerendered with each entrance animation at its starting state
+      (opacity 0, translated or scaled to nothing). With JavaScript the app
+      re-renders and plays them; without it, show the finished state instead.
+    -->
+    <noscript>
+      <style>
+        [style*="opacity:0"] { opacity: 1 !important; }
+        [style*="translateY("], [style*="scaleX(0)"], [style*="scaleY(0)"] { transform: none !important; }
+      </style>
+    </noscript>
+    <meta name="theme-color" content="#0B2545" />
+
+    <!-- Open Graph (Facebook, iMessage, Slack, Discord, LinkedIn, GroupMe) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Sigma Chi at WashU" />
+    <meta property="og:url" content="https://washusigmachi.org/" />
+    <meta property="og:title" content="Sigma Chi at WashU | Washington University in St. Louis" />
+    <meta property="og:description" content="Sigma Chi at WashU: the Sigma Chi colony at Washington University in St. Louis, now recruiting its founding class. Friendship, Justice and Learning since 1855." />
+    <meta property="og:image" content="https://washusigmachi.org/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sigma Chi at WashU, with the Sigma Chi coat of arms on navy." />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sigma Chi at WashU | Washington University in St. Louis" />
+    <meta name="twitter:description" content="Sigma Chi at WashU: the Sigma Chi colony at Washington University in St. Louis, now recruiting its founding class. Friendship, Justice and Learning since 1855." />
+    <meta name="twitter:image" content="https://washusigmachi.org/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Sigma Chi at WashU, with the Sigma Chi coat of arms on navy." />
+
+    <!--
+      Structured data for search engines. The WebSite name is what Google shows
+      as the site name above the result; the Organization ties the site to its
+      Instagram and to Sigma Chi Fraternity. A JSON-LD block is data, not
+      script, so the CSP's script-src does not apply to it.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://washusigmachi.org/#website",
+            "url": "https://washusigmachi.org/",
+            "name": "Sigma Chi at WashU",
+            "alternateName": ["WashU Sigma Chi", "Sigma Chi WashU", "Sigma Chi at Washington University in St. Louis"],
+            "inLanguage": "en-US",
+            "publisher": { "@id": "https://washusigmachi.org/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://washusigmachi.org/#organization",
+            "name": "Sigma Chi at Washington University in St. Louis",
+            "alternateName": ["Sigma Chi at WashU", "WashU Sigma Chi", "Sigma Chi WashU", "Sigma Chi Beta Colony at WashU"],
+            "description": "The Sigma Chi colony at Washington University in St. Louis, recruiting its founding class.",
+            "url": "https://washusigmachi.org/",
+            "logo": "https://washusigmachi.org/icon-512.png",
+            "image": "https://washusigmachi.org/og-image.jpg",
+            "email": "washusigmachichapter@gmail.com",
+            "sameAs": ["https://www.instagram.com/sigmachiwashu/"],
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Sigma Chi Fraternity",
+              "url": "https://sigmachi.org/",
+              "foundingDate": "1855-06-28"
+            },
+            "location": {
+              "@type": "Place",
+              "name": "Washington University in St. Louis, Danforth Campus",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "St. Louis",
+                "addressRegion": "MO",
+                "addressCountry": "US"
+              }
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

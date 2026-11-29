@@ -1,3 +1,5 @@
+import { useDocumentMeta } from "../hooks/useDocumentMeta";
+import { NOT_FOUND_META } from "../data/seo";
 import HeroBanner from "../components/HeroBanner";
 import CTAButton from "../components/CTAButton";
 import Reveal from "../components/Reveal";
@@ -7,6 +9,8 @@ import Magnetic from "../components/motion/Magnetic";
 import "./NotFound.css";
 
 export default function NotFound() {
+  useDocumentMeta(NOT_FOUND_META);
+
   return (
     <>
       <HeroBanner
