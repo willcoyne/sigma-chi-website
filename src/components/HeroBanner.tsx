@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "mo
 import type { ReactNode } from "react";
 import ShieldCrest from "./ShieldCrest";
 import SectionDivider from "./SectionDivider";
+import LiquidCrestReveal from "./LiquidCrestReveal";
 import MaskedText from "./motion/MaskedText";
 import { EASE_PREMIUM } from "../lib/motion";
 import "./HeroBanner.css";
@@ -15,6 +16,8 @@ interface HeroBannerProps {
   children?: ReactNode;
   showShield?: boolean;
   size?: "large" | "small";
+  /** Let a liquid drop that follows the cursor show the official coat of arms. */
+  liquidReveal?: boolean;
 }
 
 export default function HeroBanner({
@@ -24,6 +27,7 @@ export default function HeroBanner({
   children,
   showShield = true,
   size = "large",
+  liquidReveal = false,
 }: HeroBannerProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -86,6 +90,9 @@ export default function HeroBanner({
           <ShieldCrest size={340} className="hero__shield" />
         </motion.div>
       )}
+
+      {/* Above the watermark, below the type, so the liquid never covers text. */}
+      {liquidReveal && <LiquidCrestReveal hostRef={sectionRef} />}
 
       <motion.div className="container hero__inner" {...contentParallax}>
         {eyebrow && (

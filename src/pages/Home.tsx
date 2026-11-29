@@ -25,6 +25,7 @@ export default function Home() {
       <HeroBanner
         eyebrow={`${university.name} · Beta Colony`}
         title="Leaders of Men. Est. 1855."
+        liquidReveal
         subtitle='"In Hoc Signo Vinces" — In this sign you will conquer. Sigma Chi is returning to Washington University in St. Louis, building a new colony on friendship, justice, and learning.'
       >
         <Magnetic>

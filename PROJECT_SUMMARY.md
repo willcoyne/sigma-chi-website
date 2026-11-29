@@ -38,7 +38,7 @@ npm run lint     # oxlint
 
 ## Legal note
 
-No official Sigma Chi or Washington University in St. Louis logo files are used anywhere on the site — all crests/marks are original. The footer carries an explicit "unofficial colony site" disclaimer, since this was built independently and is not a publication of either organization.
+No official Washington University in St. Louis logo files are used on the site. The one official Sigma Chi mark is the coat of arms revealed by the liquid effect in the home hero (`src/assets/sigma-chi-coat-of-arms.svg`, from sigmachi.org/home/resources-3/branding/); every other crest or mark is original. The footer carries an explicit "unofficial colony site" disclaimer, since this was built independently and is not a publication of either organization.
 
 ## Round 2 - Improvements Implemented
 

@@ -88,3 +88,8 @@ document.createElement = function createElementWithNamedFormAccess(
   }
   return element;
 } as typeof document.createElement;
+
+// jsdom has no canvas backend; getContext logs "not implemented" and returns
+// null. Return null quietly, the same as a browser without WebGL, so the
+// liquid hero reveal takes its no-WebGL path in tests.
+HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;

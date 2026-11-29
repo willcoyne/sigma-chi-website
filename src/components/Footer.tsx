@@ -52,8 +52,8 @@ export default function Footer() {
         <p className="footer__legal-note">
           Sigma Chi, the White Cross, and related names and insignia are trademarks of Sigma Chi Fraternity.
           &ldquo;Washington University in St. Louis&rdquo; and &ldquo;WashU&rdquo; are trademarks of Washington
-          University. The shield mark used on this site was drawn for the colony and is not a reproduction of the
-          official Sigma Chi coat of arms.
+          University. The shield mark used on this site was drawn for the colony. The coat of arms revealed on the
+          home page is Sigma Chi&rsquo;s official artwork, used as published by the Fraternity.
         </p>
 
         <p className="footer__legal-note">

@@ -71,6 +71,23 @@
   height: auto;
 }
 
+/*
+ * LiquidCrestReveal's layer. It sits after the watermark in the DOM, so at the
+ * same stacking level it paints over the watermark and under .hero__inner
+ * (z-index 1). It never takes input; the hero section listens instead.
+ */
+.hero__liquid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__liquid-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero__eyebrow {
   color: var(--gold);
   margin-bottom: var(--space-sm);
